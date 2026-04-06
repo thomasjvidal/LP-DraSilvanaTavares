@@ -438,10 +438,10 @@
     
     <div class="chat-header">
         <div class="avatar">
-            <img src="../imagens/logoprincipal.png" alt="Dra. Silvana Tavares">
+            <img src="imagens/logo.png" alt="Clínica Santé">
         </div>
         <div class="header-info">
-            <h3>Clínica íntegra</h3>
+            <h3>Clínica Santé</h3>
             <p>Atendimento Online</p>
         </div>
     </div>
@@ -484,10 +484,7 @@
                 <span class="profile-label">Quando</span>
                 <span class="profile-value" id="resMomento">-</span>
             </div>
-            <div class="profile-row">
-                <span class="profile-label">Clínica</span>
-                <span class="profile-value" id="resClinica">-</span>
-            </div>
+
         </div>
 
         <a href="#" class="whatsapp-btn-full" onclick="sendToWhatsApp()">
@@ -498,7 +495,7 @@
 
 <script>
     // Configuração do WhatsApp (substitua pelo número da Dra. Silvana)
-    const WHATSAPP_NUMBER = "5500000000000"; // INSIRA O NÚMERO AQUI
+    const WHATSAPP_NUMBER = "5532999185396"; // INSIRA O NÚMERO AQUI
     
     const chatMessages = document.getElementById('chatMessages');
     const textInput = document.getElementById('textInput');
@@ -510,7 +507,7 @@
         procedimento: '',
         objetivo: '',
         momento: '',
-        clinica: '',
+        
         nome: ''
     };
 
@@ -531,12 +528,6 @@
             id: 'momento',
             text: "Perfeito! 📅\n\n<b>Quando você pretende realizar sua consulta ou procedimento?</b>",
             options: ["O quanto antes", "Ainda este mês", "Nos próximos meses", "Quero apenas tirar dúvidas"],
-            allowText: false
-        },
-        {
-            id: 'clinica',
-            text: "Maravilha! 🏥\n\n<b>Em qual clínica você prefere ser atendido(a)?</b>",
-            options: ["Cataguases/MG", "Leopoldina/MG"],
             allowText: false
         },
         {
@@ -697,7 +688,7 @@
             document.getElementById('resProcedimento').textContent = userData.procedimento;
             document.getElementById('resObjetivo').textContent = userData.objetivo;
             document.getElementById('resMomento').textContent = userData.momento;
-            document.getElementById('resClinica').textContent = userData.clinica;
+            
 
             // Esconde input e mostra overlay
             document.getElementById('chatInput').style.display = 'none';        
@@ -713,18 +704,12 @@
             "*Nome:* " + userData.nome + "\n" +
             "*Procedimento de interesse:* " + userData.procedimento + "\n" +
             "*Objetivo:* " + userData.objetivo + "\n" +
-            "*Momento para iniciar:* " + userData.momento + "\n" +
-            "*Clínica de preferência:* " + userData.clinica + "\n\n" +
+            "*Momento para iniciar:* " + userData.momento + "\n\n" +
             "Aguardo orientações 🤍";
 
         const encodedMessage = encodeURIComponent(message);
         
         let phoneNumber = WHATSAPP_NUMBER;
-        if (userData.clinica === "Cataguases/MG") {
-            phoneNumber = "5500000000000"; // INSIRA O NÚMERO DE CATAGUASES AQUI
-        } else if (userData.clinica === "Leopoldina/MG") {
-            phoneNumber = "5500000000000"; // INSIRA O NÚMERO DE LEOPOLDINA AQUI
-        }
 
         const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
 
